@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
+import "./filme-info.css";
 
 import api from "../../services/api";
 
@@ -34,10 +35,14 @@ function Filme() {
 
   return (
     <div className="filme-info">
+      <h1>{filme.title}</h1>
       <img
         src={`https://image.tmdb.org/t/p/original/${filme.backdrop_path}`}
         alt={filme.title}
       />
+      <h3>Sinopse</h3>
+      <span>{filme.overview}</span>
+      <strong>Avaliação: {filme.vote_average?.toFixed(1)} </strong>
     </div>
   );
 }
