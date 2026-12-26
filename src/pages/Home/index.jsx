@@ -9,15 +9,20 @@ function Home() {
 
   useEffect(() => {
     async function loadFilmes() {
-      const response = await api.get("movie/now_playing", {
-        params: {
-          page: 1,
-        },
-      });
+      try {
+        const response = await api.get("movie/now_playing", {
+          params: {
+            page: 1,
+          },
+        });
 
-      // console.log(response.data.results.slice(0, 10));
-      setFilmes(response.data.results.slice(0, 10));
-      setLoading(false);
+        // console.log(response.data.results.slice(0, 10));
+        setFilmes(response.data.results.slice(0, 10));
+      } catch (error) {
+        console.error("Erro ao carregar filmes", error);
+      } finally {
+        setLoading(false);
+      }
     }
 
     loadFilmes();
