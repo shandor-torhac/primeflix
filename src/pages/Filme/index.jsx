@@ -1,7 +1,43 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
+
+import api from "../../services/api";
+
 function Filme() {
+  const { id } = useParams();
+  const [filme, setFilme] = useState({});
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    async function loadFilme() {
+      try {
+        const response = await api.get(`/movie/${id}`);
+        setFilme(response.data);
+      } catch (error) {
+        console.error("Filme não encontrado", error);
+        navigate("/", { replace: true });
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadFilme();
+  }, [id, navigate]);
+
+  if (loading) {
+    return (
+      <div className="filme-info">
+        <h1>Carregando detalhes...</h1>
+      </div>
+    );
+  }
+
   return (
-    <div>
-      <h1>BEM VINDO A PAGINA DETALHES DO FILME</h1>
+    <div className="filme-info">
+      <img
+        src={`https://image.tmdb.org/t/p/original/${filme.backdrop_path}`}
+        alt={filme.title}
+      />
     </div>
   );
 }
